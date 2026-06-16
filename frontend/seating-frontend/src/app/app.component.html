@@ -1,0 +1,27 @@
+<div class="container">
+  <h1>Smart Seating Arrangement</h1>
+
+  <div class="input-group">
+    <input 
+      type="text" 
+      placeholder="Enter Roll Number (e.g., 23EG105F18)"
+      [(ngModel)]="rollNoInput"
+      (keyup.enter)="searchSeating()"
+    >
+    <button (click)="searchSeating()">Get Seating Info</button>
+  </div>
+
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <div *ngIf="seatingResult" class="result-box">
+    <h2>Seating Details for {{ seatingResult.rollNo }}</h2>
+    <p><strong>Block Number:</strong> **{{ seatingResult.blockNum }}**</p>
+    <p><strong>Floor Number:</strong> **{{ seatingResult.floorNum }}**</p>
+    <p><strong>Room Number:</strong> **{{ seatingResult.roomNum }}**</p>
+  </div>
+
+  <hr>
+  <button (click)="assignSeatsForSetup()" class="admin-button">
+    (Admin) Run Initial Seat Assignment
+  </button>
+</div> 
